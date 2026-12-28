@@ -1,0 +1,90 @@
+
+@import "tailwindcss";
+
+/* Light theme */
+@theme {
+  --color-page: var(--color-zinc-50);
+  --color-card: var(--color-white);
+  --color-soft: var(--color-zinc-50);
+  --color-ink: var(--color-zinc-900);
+  --color-muted: var(--color-zinc-500);
+  --color-line: var(--color-zinc-200);
+
+  /* Primary accent */
+  --color-primary: var(--color-blue-600);
+  --color-primary-hover: var(--color-blue-700);
+
+  /* Accent backgrounds and citations */
+  --color-tint: var(--color-blue-50);
+  --color-chip: var(--color-blue-100);
+  --color-chip-ink: var(--color-blue-700);
+}
+
+/* Dark theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: var(--color-zinc-950);
+    --color-card: var(--color-zinc-900);
+    --color-soft: var(--color-zinc-950);
+    --color-ink: var(--color-zinc-100);
+    --color-muted: var(--color-zinc-400);
+    --color-line: var(--color-zinc-800);
+
+    --color-primary: var(--color-blue-600);
+    --color-primary-hover: var(--color-blue-700);
+
+    --color-tint: var(--color-blue-950);
+    --color-chip: var(--color-blue-950);
+    --color-chip-ink: var(--color-blue-400);
+  }
+}
+
+/* Global base styles */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--color-line);
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+  }
+}
+/* Modern scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-zinc-400) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-zinc-400);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Dark mode scrollbar */
+@media (prefers-color-scheme: dark) {
+  .custom-scrollbar {
+    scrollbar-color: var(--color-zinc-600) transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-zinc-600);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
