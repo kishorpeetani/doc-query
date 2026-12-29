@@ -34,6 +34,19 @@ export async function uploadDocument(file: File): Promise<void> {
   }
 }
 
-export async function askQuestion(question: string): Promise<ChatReply> {
-  throw new Error(`Can't answer "${question}" yet: the app isn't connected to Supabase`)
+export async function askQuestion(
+  question: string
+): Promise<ChatReply> {
+  const { data, error } =
+    await supabase.functions.invoke<ChatReply>("chat", {
+      body: { question },
+    });
+
+  if (error) throw error;
+
+  if (!data) {
+    throw new Error("No response received");
+  }
+
+  return data;
 }
