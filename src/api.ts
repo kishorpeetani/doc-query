@@ -20,7 +20,18 @@ export async function listDocuments(): Promise<Doc[]> {
 }
 
 export async function uploadDocument(file: File): Promise<void> {
-  throw new Error(`Can't upload ${file.name} yet: the app isn't connected to Supabase`)
+  const content = await file.text();
+
+  const result = await supabase.functions.invoke("ingest", {
+    body: {
+      title: file.name,
+      content,
+    },
+  });
+
+  if (result.error) {
+    throw result.error;
+  }
 }
 
 export async function askQuestion(question: string): Promise<ChatReply> {
