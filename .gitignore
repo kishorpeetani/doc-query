@@ -1,13 +1,18 @@
+tests
+
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+supabase/.temp/
+
 # Supabase
 .branches
 .temp
-
-# dotenvx
-.env
-.env.keys
-.env.local
-.env.*.local
-
 
 # Logs
 logs
